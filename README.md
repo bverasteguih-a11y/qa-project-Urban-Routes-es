@@ -58,4 +58,4 @@ pip install -r requirements.txt
 pytest -v main.py
 ```
 
-La prueba `test_show_driver_info` continúa el pedido creado por `test_show_taxi_search_modal` (espera hasta 60 s a que termine la cuenta regresiva de búsqueda), así que debe ejecutarse justo después de ella, como ocurre al correr el archivo completo.
+Cada prueba es independiente: recarga la página y prepara lo que necesita, así que se puede ejecutar sola, por ejemplo `pytest -v main.py::TestUrbanRoutes::test_show_driver_info`. Esa prueba hace el pedido completo y espera hasta 60 s a que termine la cuenta regresiva de búsqueda y aparezca la información del conductor.
