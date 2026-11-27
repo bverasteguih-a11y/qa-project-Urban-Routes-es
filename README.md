@@ -21,19 +21,22 @@ Pruebas automatizadas de interfaz de usuario para la aplicación web **Urban Rou
 - **Python 3**
 - **Selenium WebDriver 4** (Google Chrome)
 - **pytest** como framework de pruebas
-- **Page Object Model (POM)**: la clase `UrbanRoutesPage` contiene los localizadores (tuplas) y los métodos de interacción; la clase `TestUrbanRoutes` contiene solo las pruebas.
+- **Page Object Model (POM)** separado en módulos: la clase `UrbanRoutesPage` (`pages.py`) contiene los localizadores (tuplas), las esperas y los métodos de interacción; la clase `TestUrbanRoutes` (`main.py`) contiene solo las pruebas y los `assert`.
 - **Esperas explícitas** con `WebDriverWait` + `expected_conditions` (sin esperas implícitas ni `time.sleep` en las pruebas).
 - **Tipos de localizadores**: `By.ID`, `By.CLASS_NAME`, `By.CSS_SELECTOR` y `By.XPATH`.
-- `setup_class` / `teardown_class` para crear y cerrar el navegador una sola vez por clase.
-- Registro de *performance* de Chrome para interceptar el código de confirmación del teléfono (`retrieve_phone_code()`).
+- `setup_method` / `teardown_method`: cada prueba abre su propio navegador Chrome y lo cierra al terminar, así las pruebas no comparten estado.
+- Registro de *performance* de Chrome para interceptar el código de confirmación del teléfono (`retrieve_phone_code()` en `helpers.py`).
 
 ## Estructura
 
 | Archivo | Contenido |
 |---|---|
-| `data.py` | URL del servidor y datos de prueba |
-| `main.py` | Page Object `UrbanRoutesPage` y pruebas `TestUrbanRoutes` |
-| `requirements.txt` | Dependencias |
+| `data.py` | URL del servidor y datos de prueba (direcciones, teléfono, tarjeta, mensaje, cantidad de helados) |
+| `helpers.py` | Función `retrieve_phone_code()` que intercepta el código de confirmación del teléfono |
+| `pages.py` | Page Object `UrbanRoutesPage`: localizadores, esperas explícitas y métodos de interacción |
+| `main.py` | Clase de pruebas `TestUrbanRoutes`: configuración del navegador por prueba, métodos auxiliares, pruebas y `assert` |
+| `requirements.txt` | Dependencias (selenium, pytest) |
+| `.gitignore` | Archivos que no se suben al repositorio (`.venv/`, `__pycache__/`, `.pytest_cache/`, `.idea/`) |
 
 ## Instalación
 
@@ -55,7 +58,7 @@ pip install -r requirements.txt
 2. Ejecuta:
 
 ```bash
-pytest -v main.py
+python -m pytest main.py -v
 ```
 
-Cada prueba es independiente: recarga la página y prepara lo que necesita, así que se puede ejecutar sola, por ejemplo `pytest -v main.py::TestUrbanRoutes::test_show_driver_info`. Esa prueba hace el pedido completo y espera hasta 60 s a que termine la cuenta regresiva de búsqueda y aparezca la información del conductor.
+Cada prueba es independiente: abre su propio navegador, carga la página y prepara lo que necesita, así que se puede ejecutar sola, por ejemplo `python -m pytest main.py -v -k test_show_driver_info`. Esa prueba hace el pedido completo y espera hasta 60 s a que termine la cuenta regresiva de búsqueda y aparezca la información del conductor.
