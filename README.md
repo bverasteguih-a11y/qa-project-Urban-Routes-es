@@ -1,4 +1,49 @@
-# Urban Routes — Pruebas automatizadas (qa-project-Urban-Routes-es)
+# Urban Routes — UI Test Automation (Selenium + pytest)
+
+Automated end-to-end UI tests for **Urban Routes**, a taxi-ordering web app, written in Python with **Selenium WebDriver 4** and **pytest**.
+Project from the TripleTen QA Engineer bootcamp.
+
+## What is covered
+
+The full flow of ordering a taxi:
+
+1. Set the pickup and destination addresses.
+2. Select the **Comfort** tariff.
+3. Enter a phone number and confirm it with the SMS code.
+4. Add a credit card.
+5. Write a message for the driver.
+6. Order a blanket and tissues.
+7. Order 2 ice creams.
+8. Check that the taxi-search modal appears.
+9. Wait for the modal to show the driver's information.
+
+## How it is built
+
+- **Page Object Model:** `UrbanRoutesPage` (`pages.py`) holds the locators, waits and interaction methods; `TestUrbanRoutes` (`main.py`) holds only the tests and asserts.
+- **Explicit waits** with `WebDriverWait` + `expected_conditions` — no implicit waits and no `time.sleep` in the tests.
+- **Locator strategies:** `By.ID`, `By.CLASS_NAME`, `By.CSS_SELECTOR` and `By.XPATH`.
+- **Independent tests:** `setup_method` / `teardown_method` open and close a fresh Chrome for every test, so tests never share state and each one can run alone.
+- **SMS code without manual steps:** `retrieve_phone_code()` (`helpers.py`) reads the confirmation code from Chrome's performance logs.
+
+## How to run
+
+```bash
+git clone https://github.com/bverasteguih-a11y/qa-project-Urban-Routes-es.git
+cd qa-project-Urban-Routes-es
+python -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+# start the Urban Routes server and set its URL in data.py (urban_routes_url)
+python -m pytest main.py -v
+```
+
+**Stack:** Python 3 · Selenium WebDriver 4 · pytest · Page Object Model · Google Chrome
+
+---
+
+## Versión en español
+
+### Urban Routes — Pruebas automatizadas (qa-project-Urban-Routes-es)
 
 Proyecto final del Sprint 9 del bootcamp de QA de TripleTen.
 
